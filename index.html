@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sistema acadêmico de controle de entrada e saída de veículos." />
+    <title>Estaciona Fácil | Controle de estacionamento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegação principal">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div>
+            <strong>Estaciona</strong>
+            <span>Fácil</span>
+          </div>
+        </div>
+        <div class="sidebar-rule"></div>
+        <p class="eyebrow sidebar-label">Operação</p>
+        <nav class="nav-list">
+          <a class="nav-item active" href="#inicio" aria-current="page"><span class="nav-icon">⌂</span> Visão geral</a>
+          <a class="nav-item" href="#entrada"><span class="nav-icon">＋</span> Registrar entrada</a>
+          <a class="nav-item" href="#saida"><span class="nav-icon">↗</span> Registrar saída</a>
+        </nav>
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          <div><strong>Sistema ativo</strong><small>Dados salvos neste navegador</small></div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="inicio">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Painel operacional</p>
+            <h1>Controle de estacionamento</h1>
+          </div>
+          <div class="topbar-meta">
+            <span class="date-chip" id="current-date">—</span>
+            <span class="student-badge">Atividade acadêmica</span>
+          </div>
+        </header>
+
+        <section class="hero-strip" aria-label="Resumo da operação">
+          <div class="hero-copy">
+            <span class="section-kicker">ESTACIONA FÁCIL / TURNO ATUAL</span>
+            <h2>Uma operação clara, do primeiro veículo à saída.</h2>
+            <p>Registre entradas, acompanhe as vagas e finalize pagamentos em poucos passos.</p>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="road-line road-line-one"></div>
+            <div class="road-line road-line-two"></div>
+            <div class="hero-car">▰</div>
+            <span class="hero-spot spot-a">A01</span>
+            <span class="hero-spot spot-b">A02</span>
+            <span class="hero-spot spot-c">A03</span>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Indicadores do estacionamento">
+          <article class="stat-card stat-primary">
+            <div class="stat-head"><span class="stat-label">Vagas disponíveis</span><span class="stat-symbol">⌗</span></div>
+            <div class="stat-value" id="available-spots">20</div>
+            <div class="progress-track"><span id="availability-bar" style="width: 100%"></span></div>
+            <span class="stat-foot" id="availability-caption">de 20 vagas totais</span>
+          </article>
+          <article class="stat-card">
+            <div class="stat-head"><span class="stat-label">Veículos no pátio</span><span class="stat-symbol neutral">◉</span></div>
+            <div class="stat-value" id="occupied-spots">0</div>
+            <span class="stat-foot">entradas em aberto</span>
+          </article>
+          <article class="stat-card">
+            <div class="stat-head"><span class="stat-label">Arrecadação do turno</span><span class="stat-symbol green">R$</span></div>
+            <div class="stat-value currency" id="shift-revenue">R$ 0,00</div>
+            <span class="stat-foot" id="completed-count">0 saídas concluídas</span>
+          </article>
+          <article class="stat-card alert-card">
+            <div class="stat-head"><span class="stat-label">Última movimentação</span><span class="stat-symbol amber">↕</span></div>
+            <div class="stat-value compact" id="last-movement">Nenhuma</div>
+            <span class="stat-foot" id="last-movement-time">aguardando operação</span>
+          </article>
+        </section>
+
+        <section class="workspace-grid">
+          <article class="panel form-panel" id="entrada">
+            <div class="panel-heading">
+              <div>
+                <span class="step-number">01</span>
+                <div class="heading-copy"><p class="eyebrow">Entrada</p><h2>Registrar veículo</h2></div>
+              </div>
+              <span class="panel-tag">Novo registro</span>
+            </div>
+            <p class="panel-description">Informe os dados para reservar uma vaga e iniciar a contagem do período.</p>
+            <form id="entry-form" novalidate>
+              <label class="field-label" for="plate">Placa do veículo <span>*</span></label>
+              <input class="text-input" id="plate" name="plate" type="text" maxlength="8" placeholder="ABC-1D23" autocomplete="off" required />
+              <span class="field-hint">Use o formato da placa do carro ou da moto.</span>
+
+              <label class="field-label" for="vehicle-type">Tipo de veículo <span>*</span></label>
+              <div class="select-wrap"><select class="text-input" id="vehicle-type" name="vehicleType" required><option value="carro">Carro</option><option value="moto">Moto</option></select><span class="select-chevron">⌄</span></div>
+
+              <button class="button button-primary" type="submit"><span>Confirmar entrada</span><span class="button-arrow">→</span></button>
+            </form>
+            <div class="inline-message" id="entry-message" role="status" aria-live="polite"></div>
+          </article>
+
+          <article class="panel lot-panel">
+            <div class="panel-heading">
+              <div><span class="step-number">MAPA</span><div class="heading-copy"><p class="eyebrow">Ocupação em tempo real</p><h2>Mapa de vagas</h2></div></div>
+              <span class="live-indicator"><i></i> ao vivo</span>
+            </div>
+            <div class="lot-summary"><strong><span id="lot-occupied">0</span> ocupadas</strong><span>/</span><span>20 vagas</span></div>
+            <div class="parking-grid" id="parking-grid" aria-label="Mapa visual de vagas"></div>
+            <div class="legend"><span><i class="legend-dot available"></i> Disponível</span><span><i class="legend-dot occupied"></i> Ocupada</span></div>
+          </article>
+        </section>
+
+        <section class="lower-grid">
+          <article class="panel exit-panel" id="saida">
+            <div class="panel-heading">
+              <div><span class="step-number">02</span><div class="heading-copy"><p class="eyebrow">Saída</p><h2>Finalizar atendimento</h2></div></div>
+              <span class="panel-tag dark">Pagamento</span>
+            </div>
+            <p class="panel-description">Localize a placa para calcular o tempo estacionado e liberar a saída.</p>
+            <form id="exit-form" novalidate>
+              <div class="exit-fields">
+                <div><label class="field-label" for="exit-plate">Placa do veículo <span>*</span></label><input class="text-input" id="exit-plate" type="text" maxlength="8" placeholder="ABC-1D23" autocomplete="off" required /></div>
+                <div><label class="field-label" for="payment-method">Forma de pagamento <span>*</span></label><div class="select-wrap"><select class="text-input" id="payment-method" required><option value="pix">Pix</option><option value="cartao">Cartão</option><option value="dinheiro">Dinheiro</option><option value="recusado">Simular pagamento recusado</option></select><span class="select-chevron">⌄</span></div></div>
+              </div>
+              <button class="button button-dark" type="submit"><span>Calcular e liberar saída</span><span class="button-arrow">→</span></button>
+            </form>
+            <div class="inline-message" id="exit-message" role="status" aria-live="polite"></div>
+          </article>
+
+          <article class="panel activity-panel">
+            <div class="panel-heading"><div><p class="eyebrow">Histórico recente</p><h2>Movimentações</h2></div><span class="activity-count" id="activity-count">0 registros</span></div>
+            <div class="activity-list" id="activity-list"><div class="empty-state"><span>⊙</span><p>Nenhuma movimentação registrada.</p><small>As entradas e saídas aparecerão aqui.</small></div></div>
+          </article>
+        </section>
+
+        <footer class="page-footer"><span>Estaciona Fácil · Sistema acadêmico de demonstração</span><span>Regra vigente: R$ 10,00 até 1 hora + R$ 5,00/h adicional</span></footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon">✓</span><span id="toast-text"></span></div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
